@@ -1,8 +1,9 @@
 {
+  "root": "siba-backend",
   "build": {
     "builder": "NIXPACKS"
   },
   "deploy": {
-    "startCommand": "cd siba-backend && npm start"
+    "startCommand": "npm start"
   }
 }
