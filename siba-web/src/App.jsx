@@ -65,11 +65,11 @@ function App() {
   // --- QUẢN LÝ THỰC ĐƠN VÙNG MIỀN (TRANG CHỦ) ---
   const [currentMenu, setCurrentMenu] = useState(0);
   const regionMenus = [
-    { id: "south", img: "src/assets/banner_group_2_1.jpg", page: "south-menu" },
-    { id: "north", img: "src/assets/banner_group_2_2.jpg", page: "north-menu" },
+    { id: "south", img: "/banner_group_2_1.jpg", page: "south-menu" },
+    { id: "north", img: "/banner_group_2_2.jpg", page: "north-menu" },
     {
       id: "central",
-      img: "src/assets/banner_group_2_3.jpg",
+      img: "/banner_group_2_3.jpg",
       page: "central-menu",
     },
   ];
@@ -653,21 +653,21 @@ function App() {
                 <div className="flex flex-wrap justify-center items-center gap-12 md:gap-24">
                   <div className="w-40 md:w-56 grayscale hover:grayscale-0 transition-all duration-500 cursor-pointer">
                     <img
-                      src="src/assets/brand_1.png"
+                      src="/brand_1.png"
                       alt="BAF Meat"
                       className="w-full h-auto object-contain"
                     />
                   </div>
                   <div className="w-40 md:w-56 grayscale hover:grayscale-0 transition-all duration-500 cursor-pointer">
                     <img
-                      src="src/assets/brand_2.png"
+                      src="/brand_2.png"
                       alt="Gạo AAn"
                       className="w-full h-auto object-contain"
                     />
                   </div>
                   <div className="w-40 md:w-56 grayscale hover:grayscale-0 transition-all duration-500 cursor-pointer">
                     <img
-                      src="src/assets/brand_3.png"
+                      src="/brand_3.png"
                       alt="Siba Food"
                       className="w-full h-auto object-contain"
                     />
@@ -715,7 +715,7 @@ function App() {
           <div className="max-w-7xl mx-auto px-[5%] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 text-gray-800">
             <div className="space-y-4">
               <img
-                src="src/assets/logo.png"
+                src="/logo.png"
                 alt="Cơm Ngon SIBA"
                 className="w-56 md:w-30 h-auto mb-6 object-contain"
               />
@@ -741,7 +741,7 @@ function App() {
                       className="w-9 h-9 flex items-center justify-center bg-white rounded-full shadow-sm border border-gray-100 hover:scale-110 transition-transform"
                     >
                       <img
-                        src={`src/assets/${img}`}
+                        src={`/${img}`}
                         alt="social"
                         className="w-5 h-5 object-contain"
                       />
@@ -829,7 +829,7 @@ function App() {
                 PHƯƠNG THỨC THANH TOÁN
               </h4>
               <img
-                src="src/assets/footer-trustbadge.png"
+                src="/footer-trustbadge.png"
                 alt="pay"
                 className="max-w-[200px] h-auto"
               />
@@ -843,7 +843,7 @@ function App() {
               Cung cấp bởi <span className="font-bold text-gray-800">HSB</span>
             </p>
             <img
-              src="src/assets/logo-bct.png"
+              src="/logo-bct.png"
               alt="BCT"
               className="h-10 object-contain"
             />

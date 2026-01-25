@@ -55,7 +55,7 @@ const Header = ({
           onClick={() => onNavigate("home")}
         >
           <img
-            src="src/assets/logo.png"
+            src="/logo.png"
             alt="Siba Logo"
             className="w-[180px] md:w-[100px] h-auto object-contain transform scale-125 origin-left"
           />

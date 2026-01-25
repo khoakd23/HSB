@@ -21,7 +21,7 @@ const AboutPage = () => {
           {/* Featured Image */}
           <div className="mb-10 rounded-xl overflow-hidden shadow-lg">
             <img
-              src="src/assets/about.jpg" 
+              src="/about.jpg" 
               alt="Mâm cơm Siba Ngon"
               className="w-full h-auto object-cover"
             />
