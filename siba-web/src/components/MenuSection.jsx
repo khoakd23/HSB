@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import ProductCustomizer from "./ProductCustomizer";
-import API_BASE_URL from "../api/api";
+import API_BASE_URL from "../api";
 
 const MenuSection = ({ region, addToCart }) => {
   const [menus, setMenus] = useState([]);
