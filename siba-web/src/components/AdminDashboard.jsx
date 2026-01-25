@@ -59,7 +59,7 @@ export default function AdminDashboard() {
   const fetchData = async (token) => {
     try {
       const [menusRes, ordersRes, promosRes] = await Promise.all([
-        fetch("/api/menu"),
+        fetch(`${API_BASE_URL}/api/menu`),
         fetch(`${API_BASE_URL}/api/order`, {
           headers: { Authorization: `Bearer ${token}` },
         }),
@@ -124,7 +124,7 @@ export default function AdminDashboard() {
     const token = localStorage.getItem("token");
 
     try {
-      const response = await fetch("/api/menu", {
+      const response = await fetch(`${API_BASE_URL}/api/menu`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

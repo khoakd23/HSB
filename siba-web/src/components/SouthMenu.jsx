@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import API_BASE_URL from "../api";
 
 const SouthMenu = ({ onAddToCart }) => {
   const [menus, setMenus] = useState([]);
@@ -11,7 +12,7 @@ const SouthMenu = ({ onAddToCart }) => {
 
   const fetchMenus = async () => {
     try {
-      const response = await fetch("/api/menu");
+      const response = await fetch(`${API_BASE_URL}/api/menu`);
       const data = await response.json();
       setMenus(Array.isArray(data) ? data : []);
     } catch (err) {

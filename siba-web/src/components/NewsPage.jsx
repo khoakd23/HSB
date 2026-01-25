@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import API_BASE_URL from "../api";
 
 const NewsPage = ({ onNavigate }) => {
   const [allNews, setAllNews] = useState([]);
@@ -10,7 +11,7 @@ const NewsPage = ({ onNavigate }) => {
 
   const fetchNews = async () => {
     try {
-      const res = await fetch("http://localhost:3001/api/news");
+      const res = await fetch(`${API_BASE_URL}/api/news`);
       const data = await res.json();
       setAllNews(Array.isArray(data) ? data : []);
     } catch (err) {

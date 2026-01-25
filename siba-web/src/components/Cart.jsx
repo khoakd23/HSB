@@ -162,7 +162,7 @@ const Cart = ({
       const headers = { "Content-Type": "application/json" };
       if (token) headers["Authorization"] = `Bearer ${token}`;
 
-      const response = await fetch("http://localhost:3001/api/order", {
+      const response = await fetch(`${API_BASE_URL}/api/order`, {
         method: "POST",
         headers,
         body: JSON.stringify(orderPayload),

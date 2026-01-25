@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import API_BASE_URL from "../api";
 import ProductCustomizer from "./ProductCustomizer";
 
 const HomeFlashSale = ({ addToCart }) => {
@@ -13,7 +14,7 @@ const HomeFlashSale = ({ addToCart }) => {
     // Fetch items marked as flash sale
     const fetchFlashSale = async () => {
       try {
-        const res = await fetch("/api/menu");
+        const res = await fetch(`${API_BASE_URL}/api/menu`);
         const data = await res.json();
         if (Array.isArray(data)) {
           // Client-side filter
