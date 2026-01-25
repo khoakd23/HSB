@@ -84,7 +84,13 @@ function App() {
   useEffect(() => {
     const fetchLatestNews = async () => {
       try {
-        const res = await fetch("/api/news");
+        const res = await fetch(`${API_BASE_URL}/api/news`);
+        if (!res.ok) {
+          const text = await res.text();
+          console.error("News fetch failed", res.status, text);
+          setNewsList([]);
+          return;
+        }
         const data = await res.json();
         // Take latest 4
         setNewsList(Array.isArray(data) ? data.slice(0, 4) : []);
@@ -97,7 +103,13 @@ function App() {
   useEffect(() => {
     const fetchBanners = async () => {
       try {
-        const res = await fetch("/api/banner/home");
+        const res = await fetch(`${API_BASE_URL}/api/banner/home`);
+        if (!res.ok) {
+          const text = await res.text();
+          console.error("Banner fetch failed", res.status, text);
+          setBanners([]);
+          return;
+        }
         const data = await res.json();
         setBanners(data);
       } catch (err) {

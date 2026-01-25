@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import API_BASE_URL from "../../api";
 
 const AdminBanners = () => {
   const [banners, setBanners] = useState([]);
@@ -19,7 +20,13 @@ const AdminBanners = () => {
 
   const fetchBanners = async () => {
     try {
-      const response = await fetch("/api/banner");
+      const response = await fetch(`${API_BASE_URL}/api/banner`);
+      if (!response.ok) {
+        const text = await response.text();
+        console.error("Banner list fetch failed", response.status, text);
+        setBanners([]);
+        return;
+      }
       const data = await response.json();
       setBanners(data);
     } catch (error) {
@@ -33,8 +40,8 @@ const AdminBanners = () => {
     e.preventDefault();
     try {
       const url = editingBanner
-        ? `/api/banner/${editingBanner._id}`
-        : "/api/banner";
+        ? `${API_BASE_URL}/api/banner/${editingBanner._id}`
+        : `${API_BASE_URL}/api/banner`;
       const method = editingBanner ? "PUT" : "POST";
 
       const formDataToSend = new FormData();
@@ -86,7 +93,7 @@ const AdminBanners = () => {
   const handleDelete = async (id) => {
     if (window.confirm("Are you sure you want to delete this banner?")) {
       try {
-        await fetch(`/api/banner/${id}`, {
+        await fetch(`${API_BASE_URL}/api/banner/${id}`, {
           method: "DELETE",
         });
         fetchBanners();
