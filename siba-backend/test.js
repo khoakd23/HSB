@@ -1,13 +1,13 @@
-const API_URL = 'http://localhost:3000/api';
-let TOKEN = '';
+const API_URL = "https://hsb-production-a082.up.railway.app/api";
+let TOKEN = "";
 
 async function test(method, endpoint, data = null) {
   const options = {
     method,
     headers: {
-      'Content-Type': 'application/json',
-      ...(TOKEN && { Authorization: `Bearer ${TOKEN}` })
-    }
+      "Content-Type": "application/json",
+      ...(TOKEN && { Authorization: `Bearer ${TOKEN}` }),
+    },
   };
 
   if (data) {
@@ -26,32 +26,32 @@ async function test(method, endpoint, data = null) {
 }
 
 async function runTests() {
-  console.log('🧪 Testing API...\n');
+  console.log("🧪 Testing API...\n");
 
-  console.log('━━━ Register Admin ━━━');
-  const reg = await test('POST', '/admin/register', {
-    username: 'admin1',
-    email: 'admin@siba.com',
-    password: '123456',
-    role: 'admin'
+  console.log("━━━ Register Admin ━━━");
+  const reg = await test("POST", "/admin/register", {
+    username: "admin1",
+    email: "admin@siba.com",
+    password: "123456",
+    role: "admin",
   });
 
-  console.log('\n━━━ Login ━━━');
-  const login = await test('POST', '/admin/login', {
-    username: 'admin1',
-    password: '123456'
+  console.log("\n━━━ Login ━━━");
+  const login = await test("POST", "/admin/login", {
+    username: "admin1",
+    password: "123456",
   });
 
   if (login?.token) TOKEN = login.token;
 
-  console.log('\n━━━ Create Menu ━━━');
-  const menu = await test('POST', '/menu', {
-    name: 'Cà Phê Đen',
-    category: 'drink',
-    price: 20000
+  console.log("\n━━━ Create Menu ━━━");
+  const menu = await test("POST", "/menu", {
+    name: "Cà Phê Đen",
+    category: "drink",
+    price: 20000,
   });
 
-  console.log('\n✅ Tests done!');
+  console.log("\n✅ Tests done!");
 }
 
 runTests().catch(console.error);

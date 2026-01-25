@@ -58,7 +58,8 @@ const sampleBanners = [
 const seedBanners = async () => {
   try {
     await mongoose.connect(
-      process.env.MONGODB_URI || "mongodb://localhost:27017/siba",
+      process.env.MONGODB_URI ||
+        "mongodb+srv://admin:admin@cluster0.rbrsnyp.mongodb.net/?appName=Cluster0",
     );
     console.log("Connected to MongoDB");
 
