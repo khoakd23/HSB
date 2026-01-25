@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import API_BASE_URL from "../api/api";
 
 const Cart = ({
   cart = [],
@@ -37,7 +38,7 @@ const Cart = ({
 
   const fetchPromos = async () => {
     try {
-      const res = await fetch("http://localhost:3001/api/promocode/active");
+      const res = await fetch(`${API_BASE_URL}/api/promocode/active`);
       const data = await res.json();
       setAvailablePromos(Array.isArray(data) ? data : []);
     } catch (err) {
@@ -100,7 +101,7 @@ const Cart = ({
     if (!promoCode.trim()) return;
 
     try {
-      const res = await fetch("http://localhost:3001/api/promocode/validate", {
+      const res = await fetch(`${API_BASE_URL}/api/promocode/validate`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ code: promoCode, orderAmount: totalPrice }),

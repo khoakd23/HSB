@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import ProductCustomizer from "./ProductCustomizer";
+import API_BASE_URL from "../api/api";
 
 const MenuSection = ({ region, addToCart }) => {
   const [menus, setMenus] = useState([]);
@@ -14,7 +15,7 @@ const MenuSection = ({ region, addToCart }) => {
 
   const fetchMenus = async () => {
     try {
-      const res = await fetch("/api/menu");
+      const res = await fetch(`${API_BASE_URL}/api/menu`);
       const data = await res.json();
       setMenus(Array.isArray(data) ? data : []);
     } catch (err) {
